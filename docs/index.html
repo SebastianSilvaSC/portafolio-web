@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f1f7">
+  <meta name="description" content="Portafolio de Camilo Sebastián Silva Cuzqui, estudiante de Ingeniería Informática. Proyectos académicos y formación en ciberseguridad.">
+  <title>Camilo Sebastián Silva Cuzqui | Portafolio</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body id="inicio">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header portfolio-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#inicio" aria-label="Inicio de Camilo Silva"><span aria-hidden="true">CS</span> SebastianSilvaSC</a>
+      <nav aria-label="Secciones del portafolio">
+        <a href="#acerca">Acerca de mí</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#desarrollo">Desarrollo profesional</a>
+        <a href="#competencias">Competencias</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="social-links header-social" role="group" aria-label="Perfiles sociales">
+        <a href="https://www.instagram.com/sebastiansilva.zip/" aria-label="Instagram" title="Instagram">
+          <img src="assets/iconos/instagram.svg" width="20" height="20" alt="">
+        </a>
+        <a href="https://www.linkedin.com/in/camilosebastiansilvacuzqui/" aria-label="LinkedIn" title="LinkedIn">
+          <img src="assets/iconos/linkedin.svg" width="20" height="20" alt="">
+        </a>
+        <a href="https://github.com/SebastianSilvaSC" aria-label="GitHub" title="GitHub">
+          <img src="assets/iconos/github.svg" width="20" height="20" alt="">
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <script>
+    const portfolioHeader = document.querySelector('.portfolio-header');
+    const updateScrollOffset = () => {
+      document.documentElement.style.setProperty('--portfolio-header-height', `${portfolioHeader.offsetHeight}px`);
+    };
+
+    updateScrollOffset();
+    new ResizeObserver(updateScrollOffset).observe(portfolioHeader);
+  </script>
+
+  <main id="contenido">
+    <div class="cover">
+      <div class="shell">
+        <h1>Camilo Sebastián<br>Silva Cuzqui<span class="cover-period">.</span></h1>
+        <p class="cover-description">Estudiante de Ingeniería Informática con interés en seguridad defensiva y operaciones de seguridad (SOC).</p>
+        <div class="cover-actions">
+          <a class="button" href="#proyectos">Explorar proyectos <span class="down-arrow" aria-hidden="true"></span></a>
+          <a class="button button-outline" href="#contacto">Contacto</a>
+        </div>
+        <div class="social-links cover-social" role="group" aria-label="Redes sociales">
+          <a href="https://www.instagram.com/sebastiansilva.zip/" aria-label="Instagram" title="Instagram">
+            <img src="assets/iconos/instagram.svg" width="20" height="20" alt="">
+          </a>
+          <a href="https://www.linkedin.com/in/camilosebastiansilvacuzqui/" aria-label="LinkedIn" title="LinkedIn">
+            <img src="assets/iconos/linkedin.svg" width="20" height="20" alt="">
+          </a>
+          <a href="https://github.com/SebastianSilvaSC" aria-label="GitHub" title="GitHub">
+            <img src="assets/iconos/github.svg" width="20" height="20" alt="">
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <section class="shell section" id="proyectos" aria-labelledby="proyectos-titulo">
+      <h2 class="section-heading" id="proyectos-titulo">Proyectos académicos</h2>
+
+      <div class="project-list">
+        <article class="project" id="alpateck" aria-labelledby="alpateck-titulo">
+          <div class="project-name">
+            <h3 id="alpateck-titulo">AlpaTeck</h3>
+            <p>Desarrollo de Sistemas Web</p>
+          </div>
+          <div class="project-detail">
+            <p>Plataforma web para publicar eventos y vender entradas. Una cola virtual organiza el acceso a la compra.</p>
+            <ul class="project-tools" role="list" aria-label="Herramientas utilizadas en AlpaTeck">
+              <li>PHP</li>
+              <li>Laravel</li>
+              <li>PostgreSQL</li>
+              <li>FastAPI</li>
+            </ul>
+            <div class="evidence">
+              <a class="arrow" href="https://github.com/ticketing-app-upch/backend-php" aria-label="Repositorio de AlpaTeck">Repositorio</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project" aria-labelledby="tambo-titulo">
+          <div class="project-name">
+            <h3 id="tambo-titulo">Tambo IA</h3>
+            <p>Ingeniería de Software</p>
+          </div>
+          <div class="project-detail">
+            <p>Asistente de compras que ayuda a encontrar productos y ofrece recomendaciones a través de un chat.</p>
+            <ul class="project-tools" role="list" aria-label="Herramientas utilizadas en Tambo IA">
+              <li>Python</li>
+              <li>JavaScript</li>
+            </ul>
+            <div class="evidence">
+              <a class="arrow" href="https://github.com/JH-Compan/Tambo-IA-Shopping-Assistant" aria-label="Repositorio de Tambo IA">Repositorio</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project" aria-labelledby="trouvels-titulo">
+          <div class="project-name">
+            <h3 id="trouvels-titulo">Trouvels360</h3>
+            <p>Calidad de Software</p>
+          </div>
+          <div class="project-detail">
+            <p>Proyecto de calidad de software para una plataforma de reservas de alojamiento y tours. Incluye pruebas de la web, la app móvil y la API.</p>
+            <ul class="project-tools" role="list" aria-label="Herramientas utilizadas en Trouvels360">
+              <li>Appium</li>
+              <li>JMeter</li>
+              <li>Java</li>
+              <li>Python</li>
+            </ul>
+            <div class="evidence">
+              <a class="arrow" href="https://github.com/dariohuerta84/Proyecto-Calidad" aria-label="Repositorio de Trouvels360">Repositorio</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project" aria-labelledby="sisgem-titulo">
+          <div class="project-name">
+            <h3 id="sisgem-titulo">SISGEM</h3>
+            <p>Proyectos para Ingeniería 2</p>
+          </div>
+          <div class="project-detail">
+            <p>Sistema para registrar emergencias, ubicar recursos de respuesta en un mapa y generar reportes de atención.</p>
+            <ul class="project-tools" role="list" aria-label="Herramientas utilizadas en SISGEM">
+              <li>Python</li>
+              <li>Flask</li>
+              <li>JavaScript</li>
+            </ul>
+            <div class="evidence">
+              <a class="arrow" href="https://github.com/BrunoXIII-Gav/SISGEM" aria-label="Repositorio de SISGEM">Repositorio</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-band" id="acerca" aria-labelledby="acerca-titulo">
+      <div class="shell about-grid">
+        <div class="about-profile">
+          <h2 id="acerca-titulo">Acerca de mí</h2>
+          <img class="about-photo" src="assets/iconos/foto-fondo-azul.jpg" alt="Retrato de Camilo Sebastián Silva Cuzqui" width="1086" height="1448">
+        </div>
+        <div class="about-copy">
+          <p>Soy estudiante de Ingeniería Informática en la Universidad Peruana Cayetano Heredia. He trabajado en proyectos de desarrollo web, realidad virtual y calidad de software, y tengo experiencia en soporte informático.</p>
+          <p>Reuní estos trabajos para mostrar cómo aplico lo que aprendo en la carrera. Busco prácticas preprofesionales en ciberseguridad para seguir formándome en seguridad defensiva y operaciones de seguridad.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell section" id="desarrollo" aria-labelledby="desarrollo-titulo">
+      <h2 id="desarrollo-titulo">Desarrollo profesional</h2>
+      <div class="professional-grid">
+        <div class="professional-profile">
+          <h3>Currículum y perfiles</h3>
+          <p>Mi formación, proyectos y experiencia en soporte informático, con enfoque en prácticas de ciberseguridad.</p>
+          <div class="evidence">
+            <a class="button button-blue" href="cv.html">Ver currículum</a>
+            <a class="arrow" href="https://www.linkedin.com/in/camilosebastiansilvacuzqui/">LinkedIn</a>
+            <a class="arrow" href="https://github.com/SebastianSilvaSC">GitHub</a>
+          </div>
+          <div class="learning">
+            <h3>Formación en TryHackMe</h3>
+            <p>Sigo una ruta de estudio con teoría, laboratorios y repaso. El plan comienza con redes y Linux, continúa con los fundamentos de ciberseguridad y se orienta a SOC Level 1.</p>
+          </div>
+        </div>
+
+        <div>
+          <h3 id="certificados-titulo">Certificaciones</h3>
+          <ul class="credential-list" aria-labelledby="certificados-titulo">
+            <li>
+              <a href="assets/certificados/network-architecture.pdf" class="credential arrow">
+                <span><strong>Network Architecture</strong><small>Google / Coursera</small></span>
+                <time datetime="2026-11-01">Nov. 2026</time>
+              </a>
+            </li>
+            <li>
+              <a href="assets/certificados/fundamentals-of-agents.jpg" class="credential arrow">
+                <span><strong>Fundamentals of Agents</strong><small>Hugging Face · Unidad 1</small></span>
+                <time datetime="2026-10-28">Oct. 2026</time>
+              </a>
+            </li>
+            <li>
+              <a href="assets/certificados/business-intelligence-foundation.pdf" class="credential arrow">
+                <span><strong>Business Intelligence Foundation</strong><small>Certiprof</small></span>
+                <time datetime="2026-10-29">Oct. 2026</time>
+              </a>
+            </li>
+            <li>
+              <a href="assets/certificados/remote-work.pdf" class="credential arrow">
+                <span><strong>Remote Work</strong><small>Certiprof</small></span>
+                <time datetime="2026-11-19">Nov. 2026</time>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="reflection-band" id="competencias" aria-labelledby="competencias-titulo">
+      <div class="shell about-grid">
+        <h2 id="competencias-titulo">Competencias blandas</h2>
+        <div class="about-copy">
+          <h3>Liderazgo, comunicación y trabajo en equipo</h3>
+          <p>Como líder de backend en AlpaTeck, coordiné al equipo y repartí tareas a lo largo del proyecto. Al asignarlas, comuniqué qué le correspondía a cada integrante y cómo su trabajo se relacionaba con el de los demás.</p>
+          <p>Esta experiencia me enseñó a delegar y a mantener una comunicación abierta para resolver dudas y ajustar la organización del trabajo cuando era necesario.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell contact-section" id="contacto" aria-labelledby="contacto-titulo">
+      <h2 id="contacto-titulo">Contacto</h2>
+      <div class="evidence">
+        <a class="button button-blue" href="https://www.linkedin.com/in/camilosebastiansilvacuzqui/">Contactar por LinkedIn</a>
+        <a class="arrow" href="https://github.com/SebastianSilvaSC">Ver perfil en GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>Camilo Sebastián Silva Cuzqui <span>· Ingeniería Informática, UPCH</span></p>
+      <a href="#inicio">Volver al inicio <span class="up-arrow" aria-hidden="true"></span></a>
+    </div>
+  </footer>
+</body>
+</html>
