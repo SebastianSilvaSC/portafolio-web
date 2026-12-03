@@ -166,7 +166,7 @@
           <h3>Currículum y perfiles</h3>
           <p>Mi formación, proyectos y experiencia en soporte informático, con enfoque en prácticas de ciberseguridad.</p>
           <div class="evidence">
-            <a class="button button-blue" href="cv.html">Ver currículum</a>
+            <a class="button button-blue" href="cv.html" data-preview="Currículum" data-preview-src="assets/cv.pdf">Ver currículum</a>
             <a class="arrow" href="https://www.linkedin.com/in/camilosebastiansilvacuzqui/">LinkedIn</a>
             <a class="arrow" href="https://github.com/SebastianSilvaSC">GitHub</a>
           </div>
@@ -180,25 +180,25 @@
           <h3 id="certificados-titulo">Certificaciones</h3>
           <ul class="credential-list" aria-labelledby="certificados-titulo">
             <li>
-              <a href="assets/certificados/network-architecture.pdf" class="credential arrow">
+              <a href="assets/certificados/network-architecture.pdf" class="credential arrow" data-preview="Network Architecture">
                 <span><strong>Network Architecture</strong><small>Google / Coursera</small></span>
                 <time datetime="2026-11-01">Nov. 2026</time>
               </a>
             </li>
             <li>
-              <a href="assets/certificados/fundamentals-of-agents.jpg" class="credential arrow">
+              <a href="assets/certificados/fundamentals-of-agents.jpg" class="credential arrow" data-preview="Fundamentals of Agents">
                 <span><strong>Fundamentals of Agents</strong><small>Hugging Face · Unidad 1</small></span>
                 <time datetime="2026-10-28">Oct. 2026</time>
               </a>
             </li>
             <li>
-              <a href="assets/certificados/business-intelligence-foundation.pdf" class="credential arrow">
+              <a href="assets/certificados/business-intelligence-foundation.pdf" class="credential arrow" data-preview="Business Intelligence Foundation">
                 <span><strong>Business Intelligence Foundation</strong><small>Certiprof</small></span>
                 <time datetime="2026-10-29">Oct. 2026</time>
               </a>
             </li>
             <li>
-              <a href="assets/certificados/remote-work.pdf" class="credential arrow">
+              <a href="assets/certificados/remote-work.pdf" class="credential arrow" data-preview="Remote Work">
                 <span><strong>Remote Work</strong><small>Certiprof</small></span>
                 <time datetime="2026-11-19">Nov. 2026</time>
               </a>
@@ -234,5 +234,60 @@
       <a href="#inicio">Volver al inicio <span class="up-arrow" aria-hidden="true"></span></a>
     </div>
   </footer>
+
+  <dialog class="document-preview" aria-label="Vista previa del documento">
+    <form class="document-preview-controls" method="dialog">
+      <button class="button button-blue" type="submit" autofocus>Cerrar</button>
+    </form>
+    <div class="document-preview-content"></div>
+  </dialog>
+
+  <script>
+    const previewDialog = document.querySelector('.document-preview');
+    const previewContent = previewDialog.querySelector('.document-preview-content');
+
+    if (typeof previewDialog.showModal === 'function') {
+      let previewTrigger;
+
+      for (const link of document.querySelectorAll('a[data-preview]')) {
+        link.setAttribute('aria-haspopup', 'dialog');
+        link.addEventListener('click', (event) => {
+          if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+          const title = link.dataset.preview;
+          const source = new URL(link.dataset.previewSrc ?? link.href, document.baseURI);
+          const isPdf = source.pathname.toLowerCase().endsWith('.pdf');
+          const documentView = document.createElement(isPdf ? 'object' : 'img');
+
+          if (isPdf) {
+            documentView.type = 'application/pdf';
+            documentView.data = `${source.href}#toolbar=0`;
+            documentView.setAttribute('aria-label', title);
+
+            const fallback = document.createElement('a');
+            fallback.href = source.href;
+            fallback.textContent = `Abrir PDF de ${title}`;
+            documentView.append(fallback);
+          } else {
+            documentView.src = source.href;
+            documentView.alt = `Certificado de ${title}`;
+          }
+
+          previewDialog.setAttribute('aria-label', title);
+          previewContent.replaceChildren(documentView);
+          previewTrigger = link;
+          previewDialog.showModal();
+          event.preventDefault();
+        });
+      }
+
+      previewDialog.addEventListener('close', () => {
+        if (previewDialog.open) return;
+
+        previewContent.replaceChildren();
+        previewTrigger.focus({ preventScroll: true });
+      });
+    }
+  </script>
 </body>
 </html>

@@ -397,6 +397,27 @@ nav a:hover { text-decoration: underline; }
 .credential small { display: block; margin-top: 0.24rem; }
 .credential time { white-space: nowrap; }
 
+.document-preview {
+  --preview-height: min(76dvh, 50rem);
+  width: min(68rem, calc(100% - 2rem));
+  max-width: none;
+  padding: 0;
+  border: 1px solid var(--ink);
+  background: var(--paper-light);
+  color: var(--ink);
+}
+
+.document-preview::backdrop { background: color-mix(in srgb, var(--ink) 70%, transparent); }
+.document-preview-controls { display: flex; justify-content: flex-end; padding: 0.5rem 0.75rem; }
+.document-preview-controls .button { cursor: pointer; }
+.document-preview-content object, .document-preview-content img { display: block; margin-inline: auto; }
+.document-preview-content object { width: 100%; height: var(--preview-height); }
+.document-preview-content object a { display: inline-block; margin: 1rem; }
+.document-preview-content img { max-width: 100%; max-height: var(--preview-height); }
+
+html:has(.document-preview) { scrollbar-gutter: stable; }
+html:has(.document-preview[open]) { overflow: hidden; }
+
 .contact-section { padding-block: clamp(2.9rem, 5.4vw, 4.1rem); }
 .contact-section .evidence { margin-top: 1.2rem; }
 
